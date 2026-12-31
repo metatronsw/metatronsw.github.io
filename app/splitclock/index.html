@@ -142,15 +142,22 @@
     <section aria-labelledby="modes-heading">
       <h2 id="modes-heading"><img class="app-artwork" src="dice.svg" alt="" width="28" height="28" loading="lazy">Game modes</h2>
       <dl>
-        <dt>Basic chess</dt><dd>Standard chess clock with the usual operation, the clock timer counts down to zero.</dd>
-        <dt>US delay</dt><dd>Simple delay, after each step the lap time is reset. If the lap time is exceeded, it is reduced from the main time.</dd>
-        <dt>Bronstein delay</dt><dd>If a player expends more than the specified delay then the entire delay is added to the player&#x27;s clock, but if a player moves faster than the delay, only the exact amount of time expended by the player is added.</dd>
-        <dt>Fischer bonus</dt><dd>A specified amount of time is added to the players main time each move, unless the player&#x27;s main time ran out before they completed their move.</dd>
-        <dt>Forward counting</dt><dd>Time runs incrementally from the initial value until the set limit is reached. Also known as a reverse chess clock.</dd>
-        <dt>Unlimited</dt><dd>Time passes incrementally from the initial value, but there is no limitation, the game can go on for as long as you like.</dd>
-        <dt>Free to touch</dt><dd>The clock counts for the player who has just pressed it. Opposite logic to the chess clock and no time limit.</dd>
-        <dt>Round based</dt><dd>When the round time runs out, the other player is next. Time limit is fixed for each round.</dd>
-        <dt>Hourglass</dt><dd>All time spent goes to the opposite player. When the time runs out, the game is over.</dd>
+        <dt>Basic chess</dt><dd>Standard chess clock with the usual operation: each player has a fixed main time that counts down to zero during their own turns. The player who runs out of time loses.</dd>
+        <dt>US delay</dt><dd>Simple delay: at the start of each turn the delay time runs first, and the main time only starts counting down when the delay has expired. Unused delay is not carried over, and the full delay is available again in the next turn.</dd>
+        <dt>Bronstein delay</dt><dd>The main time starts counting down immediately, but the time used is given back at the end of the turn, up to the specified delay. If you move faster than the delay, you get back exactly the time you used, so the main time can never increase.</dd>
+        <dt>Fischer bonus</dt><dd>A specified amount of time is added to the player&#x27;s main time in every turn, including the first one. If you move faster than the bonus, you can collect time, even above the starting value.</dd>
+        <dt>Tournament stages</dt><dd>Two-stage control for classical tournaments: a given number of moves must be made within the main time, then the time of the second stage is added to whatever is left. For example, 40 moves in 90 minutes, then 30 more minutes. An increment per move can also be set.</dd>
+        <dt>Time buffer</dt><dd>Chess clock with a minimum turn time: you cannot end your turn until your buffer time has passed. It can be set separately for each player, so it is also a good way to balance differences in skill.</dd>
+        <dt>Byo-yomi</dt><dd>Japanese overtime for Go and Shogi. When the main time has run out, a set number of equal periods begins. If you move within the period, you keep it and it starts again with full time in your next turn. If you exceed it, the period is lost. The game is over when the last period has run out.</dd>
+        <dt>Canadian overtime</dt><dd>Popular in Go: when the main time has run out, a given number of moves must be made within a block of time, for example 20 moves in 5 minutes. If you make it, a new full block begins. In progressive mode, each new block requires more moves.</dd>
+        <dt>Move time + reserve</dt><dd>Fixed time for each move, with a limited number of reserve periods for the difficult decisions, as in the NHK Cup of Go. If the move time runs out, the reserve is used period by period, and a started period is lost. The game is over when there is no more reserve.</dd>
+        <dt>Overtime penalty</dt><dd>Ideal for Scrabble: when the time has run out, the game goes on, but every started minute costs penalty points. The points and the overtime limit are adjustable, and the player who reaches the limit loses.</dd>
+        <dt>Round based</dt><dd>Every turn has the same fixed time, and there is no main time. When the round time runs out, the clock gives a signal, counts the overrun, and the other player is next. A good choice for fast party and board games.</dd>
+        <dt>Limited round</dt><dd>Fixed round time combined with a main time. If the round time runs out, you receive a penalty point and the other player is next. The rounds also use up the main time, and the player who runs out of it loses.</dd>
+        <dt>Hourglass</dt><dd>All the time you spend goes to the opposite player, so the sum of the two clocks is always the same. The longer you think, the more time your opponent gets. When your time runs out, the game is over.</dd>
+        <dt>Forward counting</dt><dd>Time runs upwards from the initial value until the set limit is reached, so you can see the time used instead of the time left. Also known as a reverse chess clock.</dd>
+        <dt>Unlimited</dt><dd>Time runs upwards from the initial value without any limit, the game can go on for as long as you like. Useful when you only want to know how much time each player has used.</dd>
+        <dt>Free to touch</dt><dd>The clock counts for the player who has just pressed it. Opposite logic to the chess clock, with no time limit and no fixed order of turns.</dd>
       </dl>
     </section>
     <section aria-labelledby="precision-heading">
@@ -171,6 +178,13 @@
     <section class="columns history" aria-labelledby="history-heading">
       <img class="image-shadow" src="iphone-splitclock-landscape.webp" alt="Split Clock in landscape layout" width="1190" height="590" loading="lazy">
       <div><h2 id="history-heading"><img class="app-artwork" src="notebook.svg" alt="" width="28" height="28" loading="lazy">Version history</h2>
+        <h3>1.5</h3><ul>
+        <li>New game modes: Byo-yomi, Canadian overtime, Tournament stages, Time buffer, Move time + reserve, Overtime penalty</li>
+        <li>Limited round with main time</li>
+        <li>New presets for Go, Scrabble and FIDE tournaments</li>
+        <li>Bug fixes</li>
+        <li>Performance improvements</li>
+        </ul>
         <h3>1.4</h3><ul>
         <li>New game modes</li>
         <li>Delay time</li>

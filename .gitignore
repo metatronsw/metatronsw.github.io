@@ -1,2 +1,8 @@
 # Local Codex instructions
 AGENTS.md
+
+# macOS Finder files
+.DS_Store
+
+# Hungarian text drafts, local only
+hun.md
